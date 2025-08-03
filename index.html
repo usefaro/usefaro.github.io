@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .card-active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #60a5fa; /* A subtle blue to indicate active state */
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="py-4 px-6 md:px-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-900">faro</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 md:px-10 py-12">
+
+        <!-- Vision Section -->
+        <section id="vision" class="text-center py-16 md:py-24">
+            <h2 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight">
+                To create the definitive <span class="text-blue-500">digital identity</span> for every animal, illuminating the path to its lifelong health and well-being.
+            </h2>
+        </section>
+
+        <!-- Mission Section -->
+        <section id="mission" class="max-w-4xl mx-auto text-center py-12">
+            <h3 class="text-lg font-semibold text-blue-600 uppercase tracking-wider">Our Mission</h3>
+            <p class="mt-4 text-xl md:text-2xl text-slate-600">
+                To empower the entire circle of care—from households to veterinarians and businesses—with a unified, collaborative platform that makes managing an animal's life simple, transparent, and deeply connected.
+            </p>
+        </section>
+
+        <!-- Guiding Principles Section -->
+        <section id="principles" class="py-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-slate-900">Our Guiding Principles</h3>
+                <p class="mt-2 text-lg text-slate-500">These principles guide our decisions, our code, and our culture. Click each one to learn more.</p>
+            </div>
+
+            <!-- Interactive Cards -->
+            <div id="principles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Cards will be dynamically inserted here by JavaScript -->
+            </div>
+
+            <!-- Details Display Area -->
+            <div id="principle-details-container" class="mt-12 min-h-[200px] w-full max-w-4xl mx-auto">
+                 <div id="principle-details" class="gradient-bg p-8 rounded-lg shadow-lg text-center transition-all duration-300">
+                    <p class="text-slate-600 text-lg">Select a principle above to see the details.</p>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 mt-16 border-t border-slate-200">
+        <p class="text-slate-500">&copy; 2025 Faro. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const principlesData = [
+                {
+                    id: 1,
+                    icon: '🐾',
+                    title: 'The Animal is the Center',
+                    description: 'Every feature we build, every connection we enable, and every piece of data we manage serves one primary purpose: to improve the well-being of the animal. Our platform is animal-centric, not user-centric.'
+                },
+                {
+                    id: 2,
+                    icon: '🤝',
+                    title: 'Shared Responsibility, Simplified',
+                    description: 'We build tools that mirror the reality of pet ownership. Life is a team sport, and so is caring for an animal. Our platform is designed from the ground up to make collaboration between family members, vets, and service providers effortless and intuitive.'
+                },
+                {
+                    id: 3,
+                    icon: '✨',
+                    title: 'Clarity Over Clutter',
+                    description: 'An animal\'s health history can be complex and fragmented. Our job is to turn that chaos into a clear, actionable story. We prioritize insights over raw data and provide peace of mind through simplicity.'
+                },
+                {
+                    id: 4,
+                    icon: '🛡️',
+                    title: 'Trust is Our Foundation',
+                    description: 'We are custodians of sensitive and precious information. We are unwavering in our commitment to data privacy, security, and transparency. The trust of our users and the safety of their data are paramount.'
+                }
+            ];
+
+            const grid = document.getElementById('principles-grid');
+            const detailsContainer = document.getElementById('principle-details');
+            let activeCard = null;
+
+            // Function to update the details display
+            function updateDetails(principle) {
+                detailsContainer.innerHTML = `
+                    <div class="fade-in">
+                        <h4 class="text-2xl font-bold text-slate-900">${principle.title}</h4>
+                        <p class="mt-4 text-lg text-slate-700 leading-relaxed">${principle.description}</p>
+                    </div>
+                `;
+            }
+
+            // Function to handle card clicks
+            function handleCardClick(cardElement, principle) {
+                // Remove active state from previously active card
+                if (activeCard) {
+                    activeCard.classList.remove('card-active', 'bg-white');
+                    activeCard.classList.add('bg-slate-100');
+                }
+                
+                // Set new active card
+                cardElement.classList.add('card-active', 'bg-white');
+                cardElement.classList.remove('bg-slate-100');
+                activeCard = cardElement;
+
+                // Update details
+                updateDetails(principle);
+            }
+
+            // Create and append principle cards
+            principlesData.forEach(principle => {
+                const card = document.createElement('div');
+                card.className = 'principle-card p-6 rounded-lg text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-md hover:transform hover:-translate-y-1 bg-slate-100';
+                card.innerHTML = `
+                    <div class="text-4xl mb-4">${principle.icon}</div>
+                    <h4 class="text-xl font-bold text-slate-800">${principle.title}</h4>
+                `;
+                
+                card.addEventListener('click', () => handleCardClick(card, principle));
+                grid.appendChild(card);
+            });
+
+            // Set the first principle as active by default on load
+            const firstCard = grid.querySelector('.principle-card');
+            if (firstCard) {
+                handleCardClick(firstCard, principlesData[0]);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
